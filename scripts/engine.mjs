@@ -61,9 +61,9 @@ function combine(factors,w){
  })
  return {factors,score,count:valid.length,direction:Math.abs(score)<12?'平':score>0?'涨':'跌'}
 }
-function history(series){
+export function history(series,limit=60){
  const d=series.dates,rows=[]
- for(let i=Math.max(5,d.length-61);i<d.length-1;i++){
+ for(let i=Math.max(5,d.length-1-limit);i<d.length-1;i++){
   const a=combine(marketFactors(series,i),weights)
   if(a.count<3)continue
   const move=pct(series.GC.get(d[i+1]).close,series.GC.get(d[i]).close)
@@ -71,6 +71,7 @@ function history(series){
  }
  return rows
 }
+export {marketFactors}
 function analogFactor(s,events,matches,asof,now){
  const sample=[],used=new Set(),days=s.dates
  for(const e of events){

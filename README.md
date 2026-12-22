@@ -1,5 +1,7 @@
 # 金迹 GoldTrace
 
+[次日方向模型验证](模型验证.md) · 运行 `node scripts/benchmark.mjs` 比较五因素公式、基准策略和三种小模型。加上 `--local` 使用本机数据库。
+
 Windows 双击 start.cmd，或用 Node.js 22.13 以上版本运行 `node server.mjs`，打开 http://127.0.0.1:4321 。无需安装依赖。
 
 ## 相似事件对比
