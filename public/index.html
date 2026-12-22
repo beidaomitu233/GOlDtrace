@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>金迹 GoldTrace · 黄金市场历史图谱</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#overview" aria-label="金迹首页"><svg width="39" height="38" viewBox="0 0 44 40"><defs><linearGradient id="metal" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffdb73"/><stop offset="1" stop-color="#c48513"/></linearGradient></defs><path fill="url(#metal)" d="M1 33 17 5h9L10 33zm13 0L29 7l5 8-11 18zm14 0 8-14 8 14z"/></svg>金迹<span>GoldTrace</span></a>
+<nav><a href="#overview" class="active">行情总览</a><a href="#database">事件数据库</a><a href="#predict">预测看板</a></nav>
+<div class="tools"><button class="search" data-action="archive"><i data-i="search"></i><span>搜索事件、日期</span><kbd>/</kbd></button><button title="重新加载数据库" data-action="refresh"><i data-i="refresh"></i></button><button title="切换明暗主题" id="theme" data-action="theme"></button></div>
+</div></header>
+<section class="wrap" id="predict" hidden></section>
+<section class="wrap" id="database" hidden></section>
+<main class="wrap" id="overview">
+<div id="loading">正在读取历史行情…</div>
+<div id="dashboard" hidden>
+<div class="topgrid">
+<section id="plot" class="panel">
+<div class="quotehead">
+<div><div class="instrument"><button data-action="symbol" id="instrument"></button><span id="unit"></span></div>
+<div class="quote" id="quote"></div></div>
+<div class="daybox"><button id="prev" title="上一交易日" data-step="-1"><i data-i="left"></i></button><label><i data-i="calendar"></i><span id="daytext"></span><input aria-label="选择交易日期" type="date" id="day"></label><button id="next" title="下一交易日" data-step="1"><i data-i="right"></i></button></div>
+</div>
+<div class="controls"><div id="ranges"></div><div class="row"><button data-action="events" id="toggle">事件标记<b></b></button><button title="放大或还原走势" data-action="expand"><i data-i="expand"></i></button></div></div>
+<div id="pickers"></div>
+<div id="chart"><svg id="graph" role="img" aria-label="黄金价格历史曲线，点击日期查看事件"></svg><div id="marks"></div><div id="tip" hidden></div></div>
+<div id="navigator"></div><div id="legend"></div>
+</section>
+<section id="timeline" class="panel">
+<div class="title"><h2><i data-i="timeline"></i>事件脉络</h2><label class="select"><select id="window" aria-label="事件窗口"><option value="0">当日</option><option value="3">前后 3 天</option><option value="7" selected>前后 7 天</option><option value="30">前后 30 天</option></select><i data-i="down"></i></label></div>
+<div id="regions"></div><div id="feature"></div><div id="stories"></div>
+<button data-action="allEvents" class="more">查看全部关联事件<i data-i="arrow"></i></button>
+</section>
+</div>
+<div class="sectionhead"><h2><i data-i="pulse"></i>联动市场</h2><small id="asof"></small></div>
+<div id="markets"></div>
+<section id="compare" class="panel lower" aria-label="相似事件对比"></section>
+<section id="review" class="panel lower">
+<div class="title"><h2><i data-i="history"></i>波动复盘</h2><div class="row"><button class="textlink" data-action="practice">历史练习</button><button class="outline" data-action="library">三年关键点 <i data-i="arrow"></i></button></div></div><div class="split reviewinfo"><small id="scope"></small><small id="return"></small></div>
+<div id="extremes"></div><div id="reviewlist"></div>
+</section>
+<section id="open" class="panel lower">
+<div class="title"><h2><i data-i="code"></i>开放平台</h2><span id="dbstats"></span></div>
+<div class="platform"><div><h3>AI 数据接入</h3><p>用独立密钥更新收盘价、发布有来源的新闻，并为已有事件链补充后续进展。</p>
+<div class="row"><button class="primary" data-action="keys"><i data-i="key"></i>管理密钥</button><a class="outline" href="/api.md" target="_blank">接口文档<i data-i="external"></i></a></div></div>
+<div><h3>每日资料维护</h3><p id="lab"></p><div class="row"><a class="outline" href="/daily.md" target="_blank">AI 更新指南 <i data-i="external"></i></a><button class="textlink" data-action="work">查看待补资料 <i data-i="arrow"></i></button></div></div></div>
+</section>
+<footer><span>GoldTrace · 历史日线</span><button data-action="archive">搜索事件档案</button><button data-action="sources">数据来源与统计口径<i data-i="right"></i></button></footer>
+</div></main>
+<dialog id="replay" aria-labelledby="rpLabel"></dialog>
+<dialog id="modal"><div class="title"><h2 id="modtitle"></h2><button data-action="close" aria-label="关闭"><i data-i="close"></i></button></div><div id="content"></div></dialog><div id="toast" role="status" hidden></div>
+</body></html>
+
+
