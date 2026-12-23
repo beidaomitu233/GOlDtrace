@@ -131,7 +131,7 @@ const engine=createEngine(db,need)
 transaction(()=>engine.refresh())
 if(!site&&process.env.GOLD_DB!==':memory:'&&process.env.GOLD_NEWS!=='off')startResearch(db,transaction)
 const revision=()=>sql("SELECT coalesce(max(id),0)||'/'||(SELECT coalesce(max(body->>'news.at'),'') FROM decisions) n FROM audit").get().n
-const files={'/predict.js':['predict.js','text/javascript'],'/':['index.html','text/html'],'/app.js':['app.js','text/javascript'],'/style.css':['style.css','text/css'],'/api.md':['api.md','text/plain'],'/daily.md':['daily.md','text/plain'],'/icons.js':['icons.js','text/javascript']}
+const files={'/predict.js':['predict.js','text/javascript'],'/':['index.html','text/html'],'/app.js':['app.js','text/javascript'],'/style.css':['style.css','text/css'],'/api.md':['api.md','text/plain'],'/daily.md':['daily.md','text/plain'],'/validation.html':['validation.html','text/html'],'/icons.js':['icons.js','text/javascript']}
 const server=http.createServer(async(req,res)=>{
  res.setHeader('Content-Security-Policy',"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'")
  res.setHeader('Cache-Control','no-store')
