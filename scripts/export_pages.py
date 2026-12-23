@@ -121,6 +121,19 @@ def main():
             server.kill()
 
     write_patched_assets(OUT)
+    try:
+        subprocess.run(
+            [sys.executable, "scripts/weekly_live.py", "--output", str(OUT / "api" / "v1_weekly_model.json")],
+            cwd=ROOT,
+            check=True,
+            timeout=240,
+        )
+    except Exception as exc:
+        print("weekly model export unavailable:", exc)
+        (OUT / "api" / "v1_weekly_model.json").write_text(json.dumps({
+            "status": "unavailable",
+            "error": "模型二数据暂时未能生成",
+        }, ensure_ascii=False), encoding="utf-8")
     shutil.copy2(ROOT / "云端持续更新.md", OUT / "云端持续更新.md")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
     commit = subprocess.run(

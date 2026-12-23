@@ -154,6 +154,10 @@ const server=http.createServer(async(req,res)=>{
    if(Object.hasOwn(files,path)){let [file,type]=files[path];return send(readFileSync('public/'+file),200,type)}
    if(path==='/api/v1/version')return send({revision:revision()})
    if(path==='/api/v1/predictions')return send({...engine.view(!!site),dotReady:site?undefined:existsSync('local/dot/dot-daily.xml')&&!!sql("SELECT 1 FROM keys WHERE name='Dot-Daily'").get()})
+   if(path==='/api/v1/weekly_model'){
+    if(existsSync('reports/weekly_live.json'))return send(JSON.parse(readFileSync('reports/weekly_live.json','utf8')))
+    return send({status:'unavailable',error:'请先运行 scripts/weekly_live.py 生成模型二数据'})
+   }
    if(path==='/api/v1/work')return send({...inventory(snapshot()),stages,reviews:engine.queue()})
    if(path==='/api/v1/chains'){
     const id=p.get('id'),date=p.get('date')
