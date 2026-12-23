@@ -1,0 +1,26 @@
+const paths={
+ search:'<circle cx="10.5" cy="10.5" r="7.2"/><path d="m16 16 5 5"/>',
+ moon:'<path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',left:'<path d="m15 6-6 6 6 6"/>',right:'<path d="m9 6 6 6-6 6"/>', arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>',
+ expand:'<path d="M8 4H4v4m12-4h4v4M8 20H4v-4m12 4h4v-4"/>',
+ close:'<path d="m6 6 12 12M18 6 6 18"/>',external:'<path d="M13 4h7v7m-9 2 9-9M9 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-4"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+ bank:'<path d="M2 9h20L12 3 2 9ZM5 12v6m5-6v6m4-6v6m5-6v6M2 21h20"/>',
+ chart:'<path d="M4 19V9m5 10V5m6 14v-7m5 7V3"/>',
+ trend:'<path d="m2 17 7-7 4 4 8-9m-7 0h7v7"/>',
+ dollar:'<path d="M17 7c-1-4-10-4-10 1 0 5 10 3 10 8 0 5-9 5-11 1M12 2v20"/>',
+ pulse:'<path d="M2 12h5l3-8 4 16 3-8h5"/>',
+ gold:'<path d="M8 11l2-6h4l2 6ZM2 20l2-6h5l2 6ZM13 20l2-6h5l2 6Z"/>',
+ news:'<path d="M6 5H3v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V3H7v16m4-11h6m-6 4h6m-6 4h4"/>',
+ timeline:'<circle cx="5" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M5 7v10M11 5h10m-10 7h7m-7 7h10"/>',
+ refresh:'<path d="M20 10A8 8 0 0 0 6 6L3 9m0-6v6h6m-5 5a8 8 0 0 0 14 4l3-3m0 6v-6h-6"/>',
+ layers:'<path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/>',
+ code:'<path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/>',
+ history:'<path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l4 2"/>',
+ link:'<path d="m9 15 6-6m-4-2 2-2a5 5 0 0 1 7 7l-3 3m-6 4-1 1a5 5 0 0 1-7-7l4-4"/>',
+ coins:'<circle cx="9" cy="9" r="6"/><path d="M8 16a7 7 0 1 0 8-8M9 7v4"/>',
+ key:'<circle cx="8" cy="15" r="5"/><path d="m12 12 9-9m-2 2 2 2m-6 2 2 2"/>'
+}
+export function icon(k,size=18){return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">'+paths[k]+'</svg>'}
