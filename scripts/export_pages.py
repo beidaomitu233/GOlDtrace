@@ -121,6 +121,7 @@ def main():
             server.kill()
 
     write_patched_assets(OUT)
+    shutil.copy2(ROOT / "云端持续更新.md", OUT / "云端持续更新.md")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
     commit = subprocess.run(
         ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, capture_output=True, check=False
