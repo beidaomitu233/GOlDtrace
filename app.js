@@ -10,7 +10,7 @@ const cls=n=>n>0?'up':n<0?'dn':'',sign=n=>(n>0?'+':'')+fmt(n),pct=n=>sign(n)+'%'
 const clamp=(v,a,b)=>Math.max(a,Math.min(v,b)),diff=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000
 const cats={'央行政策':['bank','#487fe4'],'经济数据':['chart','#8a65d8'],'地缘局势':['globe','#e47845'],'资金流向':['trend','#12a593'],'黄金需求':['gold','#d7a024'],'市场解读':['news','#7989a5']}
 const markets={GC:['国际金价','黄金期货','gold','#ca941f',2],SH:['上海金','元/克','gold','#c28d23',2],DX:['美元指数','DXY','dollar','#437ede',2],TN:['美国十年期国债','收益率','bank','#8164d9',3],SI:['国际白银','美元/盎司','layers','#69839e',3],FX:['美元兑人民币','USD/CNY','coins','#159986',4]}
-let openStory,db,symbol='GC',rows,idx,lo,hi,selectedRange=6,region='全部',show=true,hidden=new Set(),lookup,visible=[],timer,drag,geom
+let openStory,db,symbol='GC',rows,idx,lo,hi,selectedRange=6,region='全部',show=true,hidden=new Set(),lookup,visible=[],timer,drag,geom,chartDrag,suppressChartClick=false
 const current=()=>rows[idx][0],move=(r,i)=>i?(r[i][1]/r[i-1][1]-1)*100:0
 const on=b=>b?'on':'',inRegion=e=>region==='全部'||region===e.region
 const closest=d=>Math.max(0,rows.findLastIndex(r=>r[0]<=d))
@@ -97,6 +97,13 @@ function range(n){
  hi=Math.min(rows.length-1,Math.max(idx,Math.round(n*21)))
  let d=new Date(rows[hi][0]);d.setUTCMonth(d.getUTCMonth()-n)
  lo=clamp(closest(d.toISOString().slice(0,10)),0,Math.min(idx,hi-6));render()
+}
+function zoomChart(kind){
+ const width=hi-lo,next=clamp(Math.round(width*(kind==='in'?.62:1.55)),8,rows.length-1)
+ if(next===width)return
+ const center=clamp(idx,lo,hi)
+ lo=clamp(Math.round(center-next/2),0,rows.length-1-next);hi=lo+next
+ idx=clamp(idx,lo,hi);selectedRange=0;render()
 }
 function go(i,scroll=false){
  idx=clamp(i,0,rows.length-1)
@@ -193,18 +200,69 @@ const dots=[],keys=[]
  set('navigator',mini(rows,'navgrad','#bea16d',W,42)+`<div class="selection" style="left:${lo*k}%;width:${(hi-lo)*k}%"><i class="handle" data-side="lo">Ⅱ</i><i class="handle" data-side="hi">Ⅱ</i></div>`)
 }
 function hit(e){let m=e.target.closest('[data-mark]');return m?+m.dataset.mark:clamp(lo+Math.round((e.clientX-$('chart').getBoundingClientRect().left-geom.L)/(geom.R-geom.L)*(hi-lo)),lo,hi)}
-$('chart').onpointermove=e=>{
- if(e.pointerType==='touch')return
- let i=hit(e),[d,v]=rows[i],x=geom.x(i-lo),y=geom.y(v),t=$('tip'),events=lookup.get(d)?.filter(e=>inRegion(e)&&!hidden.has(e.category))
+function showTip(i){
+ let [d,v]=rows[i],x=geom.x(i-lo),y=geom.y(v),t=$('tip'),events=lookup.get(d)?.filter(e=>inRegion(e)&&!hidden.has(e.category))
  set('hover',`<path d="M${x} 12V${$('chart').clientHeight-32}" stroke="var(--dim)" stroke-dasharray="3 3"/><circle cx="${x}" cy="${y}" r="4" fill="var(--gold)"/>`)
  t.style.left=(x+195>$('chart').clientWidth?Math.max(0,x-195):x+13)+'px';t.style.top=Math.max(0,Math.min(y-55,$('chart').clientHeight-135))+'px';t.hidden=false
  const point=pointMap.get(d),chain=point&&linked(d)[0]
  t.innerHTML=`<small>${d}</small><br><strong>${fmt(v)}</strong> <span class="${cls(move(rows,i))}">${pct(move(rows,i))}</span>`+(point?`<p>${point.labels.join(" · ")}　${chain?.paths?.length||0} 条路径</p><p>${esc(chain?.title||"联动复盘")}</p>`:events?.length?`<p>${esc(events[0].title.slice(0,34))}</p>`:'')
 }
-$('chart').onpointerleave=()=>{$('tip').hidden=true;set('hover','')}
+const chartEl=$('chart'),chartTouches=new Map()
+chartEl.onpointerdown=e=>{
+ if(e.pointerType!=='touch')return
+ chartEl.setPointerCapture(e.pointerId)
+ chartTouches.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ if(chartTouches.size===1)chartDrag={mode:'pan',startX:e.clientX,startY:e.clientY,lo,hi,width:hi-lo,moved:false}
+ else if(chartTouches.size===2){
+  const pts=[...chartTouches.values()],rect=chartEl.getBoundingClientRect()
+  const centerX=(pts[0].x+pts[1].x)/2,distance=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)
+  chartDrag={mode:'pinch',distance,center:clamp((centerX-rect.left-geom.L)/(geom.R-geom.L),0,1),lo,hi,width:hi-lo,moved:true}
+ }
+}
+chartEl.onpointermove=e=>{
+ if(chartTouches.has(e.pointerId))chartTouches.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ if(chartDrag){
+  if(chartDrag.mode==='pinch'&&chartTouches.size>=2){
+   const pts=[...chartTouches.values()],distance=Math.max(30,Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y))
+   const width=clamp(Math.round(chartDrag.width*chartDrag.distance/distance),8,rows.length-1)
+   const center=chartDrag.lo+chartDrag.center*chartDrag.width
+   lo=clamp(Math.round(center-chartDrag.center*width),0,rows.length-1-width);hi=lo+width
+  }else if(chartDrag.mode==='pan'){
+   const dx=e.clientX-chartDrag.startX,dy=e.clientY-chartDrag.startY
+   if(Math.abs(dx)>7&&Math.abs(dx)>Math.abs(dy)*1.15)chartDrag.moved=true
+   if(chartDrag.moved){
+    const width=chartDrag.width,delta=Math.round(dx/Math.max(1,geom.R-geom.L)*width)
+    lo=clamp(chartDrag.lo-delta,0,rows.length-1-width);hi=lo+width
+   }
+  }
+  if(chartDrag.moved){idx=clamp(idx,lo,hi);selectedRange=0;graph()}
+  return
+ }
+ if(e.pointerType==='touch')return
+ showTip(hit(e))
+}
+function endChartTouch(e){
+ if(!chartTouches.has(e.pointerId))return
+ chartTouches.delete(e.pointerId)
+ if(!chartDrag)return
+ if(chartTouches.size===1){
+  const rest=[...chartTouches.values()][0]
+  chartDrag={mode:'pan',startX:rest.x,startY:rest.y,lo,hi,width:hi-lo,moved:true}
+  return
+ }
+ if(!chartTouches.size){
+  suppressChartClick=chartDrag.moved
+  chartDrag=null;selectedRange=0;render()
+  setTimeout(()=>suppressChartClick=false,350)
+ }
+}
+chartEl.onpointerup=endChartTouch
+chartEl.onpointercancel=endChartTouch
+$('chart').onpointerleave=()=>{if(!chartDrag){$('tip').hidden=true;set('hover','')}}
 $('chart').onclick=e=>{
+ if(suppressChartClick){suppressChartClick=false;return}
  let i=hit(e),marker=e.target.closest('[data-mark]')
- go(i)
+ showTip(i);go(i)
  if(marker?.classList.contains('marker'))detail(lookup.get(current()).find(e=>inRegion(e)&&!hidden.has(e.category)))
  else if(marker||pointMap.has(current()))inspect()
 }
@@ -349,6 +407,7 @@ document.addEventListener('click',async e=>{
  if('inspect'in d)inspect()
  if(d.step)go(idx+Number(d.step))
  if(d.range)range(+d.range)
+ if(d.zoom)zoomChart(d.zoom)
  if(d.region){region=d.region;timeline();graph()}
  if(d.cat){if(!show){show=true;hidden.clear()}else if(hidden.has(d.cat))hidden.delete(d.cat);else hidden.add(d.cat);render()}
  if(d.story)openStory(d.story)
