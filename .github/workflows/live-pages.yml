@@ -32,7 +32,7 @@ jobs:
           git fetch origin gh-pages
           rm -rf /tmp/goldtrace-pages
           git worktree add --detach /tmp/goldtrace-pages origin/gh-pages
-          rsync -a --delete --exclude=.git pages-dist/ /tmp/goldtrace-pages/
+          rsync -a --checksum --delete --exclude=.git pages-dist/ /tmp/goldtrace-pages/
           cd /tmp/goldtrace-pages
           git add -A
           if git diff --cached --quiet; then
