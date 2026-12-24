@@ -41,6 +41,7 @@ def live_frame(events, start="2012-01-01", end=None, use_cache=True):
 
     excluded = {"target_ret", "fwd_ret", "target_date", "y", "GC", *wb.EVENT_FEATURES, *wb.EXTENDED_RAW_COLUMNS}
     market_features = [column for column in frame.columns if column not in excluded]
+    market_features = [column for column in market_features if frame[column].notna().any()]
     frame = frame.dropna(subset=market_features).copy()
     frame["date"] = frame.index.strftime("%Y-%m-%d")
     return frame, market_features, prepared
