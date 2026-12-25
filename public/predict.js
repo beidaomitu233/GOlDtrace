@@ -6,6 +6,8 @@ export async function mountPredictions({db,esc,fmt,pct,cls,icon,request,notice})
  const facts=f=>f.delta==null?'数据不足':f.key==='TN'?sign(f.delta)+' bp':pct(f.delta)
  const flag=v=>`<strong class="${tone(v)}">${v==='涨'?'↗ 涨':v==='跌'?'↘ 跌':'→ 平'}</strong>`
  let data=await request('v1/predictions'),filter='all',selected='',expanded='',limit=15,metric=-1,working=false
+ let weekly=null
+ try{weekly=await request('v1/weekly_model')}catch{}
 let page='main',horizon=1
  const step=(r,n)=>r.outlook?.path[n-1]
  const mood=d=>d==='涨'?'偏涨':d==='跌'?'偏跌':'震荡'
@@ -62,7 +64,7 @@ let page='main',horizon=1
   const color=toneFor(r.direction==='平'?0:r.score)
   const delta=p?.center!=null?(p.center/r.base-1)*100:null
   return `<div class="pfBetween pfHeading"><div><h1>国际金价预测</h1><small>${r.date} 收盘　·　${fmt(r.base)} 美元 / 盎司</small></div>
-    <button class="outline" data-pf-page="records">${icon('history',16)} 预测记录</button></div>
+    <div class="row"><button class="outline" data-model2jump>预测模型二</button><button class="outline" data-pf-page="records">${icon('history',16)} 预测记录</button></div></div>
    <section class="panel pfFocus" style="--signal:${color}">
    <div class="pfMain">
    <div class="pfMainText">
@@ -82,6 +84,42 @@ let page='main',horizon=1
      <span>${esc(f.name)}</span><b class="${cls(f.points)}">${f.points>0?'推高':'压低'} ${fmt(Math.abs(f.points),1)} 分</b>
      <i><i style="width:${Math.abs(f.points/drivers[0].points)*100}%;background:${toneFor(f.points)}"></i></i></button>`).join('')||'暂无明显的方向信号'}</div>
    </section>`
+ }
+ function weeklyPanel(){
+  if(!weekly)return ''
+  if(weekly.status!=='ok')return `<section class="panel wm2"><div class="pfBetween"><h2>预测模型二 · 未来5个交易日</h2><small>本次导出暂未生成，行情数据仍会正常更新</small></div></section>`
+  const f=weekly.forecast,metrics=weekly.metrics||{},recent=weekly.recent||[]
+  const lm=metrics.linear_mean||{},rc=metrics.robust_consensus||{}
+  const directionP=f.direction==='涨'?f.ensemble_p:1-f.ensemble_p
+  const recent60=recent.slice(-60),hits=recent60.filter(r=>r.hit).length
+  const decision=f.consensus?(f.high_confidence?'一致参与':'一致但谨慎参与'):'分歧观望'
+  const prob=x=>x==null?'—':fmt(x*100,1)+'%'
+  const bars=recent.slice(-72).map(r=>`<span class="${r.hit?'hit':'miss'}" title="${r.date}　上涨概率 ${fmt(r.p*100,1)}%　实际${r.y?'涨':'跌'}　${r.hit?'命中':'偏差'}"></span>`).join('')
+  return `<section class="panel wm2" id="weeklyModel">
+   <div class="wmHead"><div><h2>预测模型二 · 未来5个交易日</h2><small>多模型滚动集成　·　${f.date} 收盘 ${fmt(f.base)} 美元 / 盎司</small></div>
+   <a class="outline" href="./validation.html" target="_blank">验证报告 ${icon('external',13)}</a></div>
+   <div class="wmMain">
+    <div class="wmCall ${tone(f.direction)}"><small>明确结果</small><strong>${f.direction==='涨'?'↗ 偏涨':'↘ 偏跌'}</strong><span>上涨概率 ${prob(f.ensemble_p)}</span></div>
+    <div class="wmStats">
+     <div><small>操作结论</small><b>${decision}</b><small>${f.consensus?'四个模型方向一致':'四个模型方向不一致'}</small></div>
+     <div><small>方向概率</small><b>${prob(directionP)}</b><small>${f.high_confidence?'达到高置信阈值':'低于高置信阈值'}</small></div>
+     <div><small>模型一致性</small><b>${f.agreement} / ${f.model_count}</b><small>同向模型数量</small></div>
+     <div><small>近60次样本外</small><b>${recent60.length?fmt(hits/recent60.length*100,1)+'%':'—'}</b><small>${hits} / ${recent60.length} 次命中</small></div>
+    </div>
+   </div>
+   <div class="wmModels">
+    ${f.models.map(m=>`<div class="wmModel"><span>${esc(m.name)}</span><div class="wmAxis"><i style="left:${m.p>=.5?'50%':fmt(m.p*100,1)+'%'};width:${fmt(Math.abs(m.p-.5)*100,1)}%;background:${m.p>=.5?'var(--red)':'var(--green)'}"></i></div><b class="${tone(m.direction)}">${prob(m.p)} ${m.direction}</b></div>`).join('')}
+   </div>
+   <div class="wmEvidence">
+    <div><small>全样本平衡准确率</small><b>${prob(lm.balanced_accuracy)}</b></div>
+    <div><small>一致参与命中率</small><b>${prob(rc.accuracy)}</b></div>
+    <div><small>一致参与覆盖率</small><b>${prob(rc.coverage)}</b></div>
+    <div><small>基准：永远看涨</small><b>${prob(metrics.always_up?.accuracy)}</b></div>
+   </div>
+   <div class="wmTapeHead"><small>最近 ${Math.min(72,recent.length)} 次严格样本外结果</small><small><i class="hit"></i>命中　<i class="miss"></i>偏差</small></div>
+   <div class="wmTape">${bars}</div>
+   <p class="wmNote">${esc(weekly.method||'')} 训练样本 ${f.training_rows} 条，训练标签截至 ${f.training_end}。该模型是独立第二视角，不覆盖原预测模型；低置信或模型分歧时应以观望为主。</p>
+  </section>`
  }
  function learning(){
   return `<section class="pfSample panel"><div class="pfBetween"><h2>因素自动调整</h2><small>按实际收盘更新</small></div>
@@ -161,7 +199,7 @@ let page='main',horizon=1
   const back='<a href="#predict" class="textlink">'+icon('left',16)+' 返回预测</a>'
   observer.disconnect()
   if(page==='main'){
-   root.innerHTML=current&&!current.actual?focus(current):'<div class="panel pfSample pfBetween"><h2>下一期预测待更新</h2><button class="outline" data-pf-page="records">预测记录</button></div>'
+   root.innerHTML=(current&&!current.actual?focus(current):'<div class="panel pfSample pfBetween"><h2>下一期预测待更新</h2><button class="outline" data-pf-page="records">预测记录</button></div>')+weeklyPanel()
    const el=root.querySelector('.pfVisual')
    if(el){drawChart(current);observer.observe(el)}
    return
@@ -190,6 +228,7 @@ let page='main',horizon=1
   if(!b||working)return
   const d=b.dataset
   if(d.horizon){horizon=Number(d.horizon);render();return}
+  if('model2jump'in d){root.querySelector('#weeklyModel')?.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(d.pfPage||d.factorJump!=null){
    metric=d.factorJump==null?-1:Number(d.factorJump)
    location.hash='predict/'+(d.pfPage||'factors')

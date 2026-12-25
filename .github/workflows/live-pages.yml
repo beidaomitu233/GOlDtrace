@@ -1,0 +1,48 @@
+name: Publish live GoldTrace pages
+
+on:
+  push:
+    branches: [live-data]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: goldtrace-live-pages
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install research dependencies
+        run: python3 -m pip install -r requirements-research.txt
+      - name: Export static snapshot
+        run: python3 scripts/export_pages.py pages-dist
+      - name: Publish gh-pages
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin gh-pages
+          rm -rf /tmp/goldtrace-pages
+          git worktree add --detach /tmp/goldtrace-pages origin/gh-pages
+          rsync -a --checksum --delete --exclude=.git pages-dist/ /tmp/goldtrace-pages/
+          cd /tmp/goldtrace-pages
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No pages changes"
+            exit 0
+          fi
+          git commit -m "更新 GoldTrace 静态快照 ${{ github.sha }}"
+          git push origin HEAD:gh-pages
