@@ -1,47 +1,47 @@
 {
   "status": "ok",
-  "generated_at": "2026-12-24T13:51:04Z",
+  "generated_at": "2026-12-25T11:37:19Z",
   "horizon_trading_days": 5,
   "forecast": {
-    "date": "2026-12-23",
-    "base": 3618.60009765625,
+    "date": "2026-12-24",
+    "base": 3646.699951171875,
     "direction": "涨",
-    "ensemble_p": 0.6165347005493395,
-    "confidence": 0.6165347005493395,
-    "consensus_p": 0.6054255111267145,
-    "consensus": true,
-    "agreement": 4,
+    "ensemble_p": 0.5077902169705931,
+    "confidence": 0.5077902169705931,
+    "consensus_p": 0.5167629475440336,
+    "consensus": false,
+    "agreement": 2,
     "model_count": 4,
-    "participation": true,
-    "high_confidence": true,
+    "participation": false,
+    "high_confidence": false,
     "models": [
       {
         "key": "market_logit",
         "name": "逻辑回归",
-        "p": 0.6214396055857635,
-        "direction": "涨"
+        "p": 0.489302844434317,
+        "direction": "跌"
       },
       {
         "key": "market_ridge",
         "name": "岭回归",
-        "p": 0.557536240572777,
-        "direction": "涨"
+        "p": 0.49625727707503114,
+        "direction": "跌"
       },
       {
         "key": "market_lda",
         "name": "线性判别",
-        "p": 0.6706282554894778,
+        "p": 0.5378105294024311,
         "direction": "涨"
       },
       {
         "key": "market_knn",
         "name": "邻近样本",
-        "p": 0.5720979428588399,
+        "p": 0.5436811392643552,
         "direction": "涨"
       }
     ],
-    "training_rows": 3487,
-    "training_end": "2026-12-16"
+    "training_rows": 3488,
+    "training_end": "2026-12-17"
   },
   "metrics": {
     "linear_mean": {
