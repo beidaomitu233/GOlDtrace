@@ -18641,5 +18641,35 @@
   "linkNotes": {
    "geo-uk-261220": "追踪同一跨海桥梁遇袭与铁路通行变化。"
   }
+ },
+ {
+  "id": "strait261227",
+  "date": "2026-12-27",
+  "topic": "伊朗与海湾",
+  "thread": "美伊冲突与霍尔木兹海峡通航",
+  "action": "航运事故",
+  "title": "伊朗称两艘油轮在霍尔木兹海峡附近触雷起火",
+  "summary": "伊朗军方和革命卫队称，两艘进行船对船原油转运的油轮在海峡东侧限制水域触雷起火。船名、伤亡和损失程度尚未披露，细节仍需独立核实；发生在周末休市期间，可能成为下个交易日的风险溢价变量。",
+  "actors": [
+   "伊朗",
+   "阿曼"
+  ],
+  "source": "Anadolu Agency / IRNA / Iran International",
+  "url": "https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-catch-fire-after-striking-sea-mine-near-strait-of-hormuz/4172207",
+  "recordType": "重点事件",
+  "weight": 88,
+  "region": "国际",
+  "category": "地缘局势",
+  "related": [
+   "strait261220"
+  ],
+  "linkNotes": {
+   "strait261220": "上次海事通报已统计十二月多艘船舶受袭，本次为周末新增事件。"
+  },
+  "arc": "伊朗与海峡",
+  "originId": "geo-ir-240401",
+  "arcIntro": "伊朗驻叙利亚使馆建筑群遇袭后，以伊直接交锋。美国介入后，谈判和经济措施逐步聚焦油气运输与海峡通航。",
+  "phase": "经济压力与实际供应",
+  "phaseNote": "对伊经济措施继续。能源月报和海事通报分别反映产量、出口与船舶安全变化。"
  }
 ]
