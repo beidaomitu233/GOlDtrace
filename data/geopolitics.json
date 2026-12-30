@@ -18641,5 +18641,123 @@
   "linkNotes": {
    "geo-uk-261220": "追踪同一跨海桥梁遇袭与铁路通行变化。"
   }
+ },
+ {
+  "id": "lebm261226",
+  "date": "2026-12-26",
+  "topic": "中东与巴以",
+  "thread": "黎以边境战事与停火",
+  "action": "军事升级",
+  "title": "以色列空袭杀死真主党军事指挥官阿布·伊萨",
+  "summary": "路透社报道，以色列在贝鲁特南部发动空袭，真主党确认其军事指挥官阿布·伊萨死亡。以军随后表示将继续打击黎巴嫩东部贝卡地区目标，停火框架面临新的升级压力。",
+  "actors": [
+   "以色列",
+   "黎巴嫩",
+   "真主党"
+  ],
+  "source": "路透社",
+  "url": "https://www.reuters.com/3fec1b0a85a0/world/middle-east/israeli-military-says-it-struck-senior-hezbollah-member-2026-12-26/",
+  "recordType": "重点事件",
+  "weight": 90,
+  "region": "国际",
+  "category": "地缘局势",
+  "related": [
+   "lebm261218"
+  ],
+  "linkNotes": {
+   "lebm261218": "维和任务调整数日后，黎以停火框架遭遇高级别打击。"
+  },
+  "arc": "黎以边境",
+  "originId": "geo-gaza-231007",
+  "arcIntro": "加沙战事爆发后，黎巴嫩真主党与以色列在边境交火，随后扩大到地面行动与撤军谈判。",
+  "phase": "三方框架落地",
+  "phaseNote": "框架签署后出现小范围返乡，后续通报继续跟进执行难点和维和任务过渡。"
+ },
+ {
+  "id": "rn261226",
+  "date": "2026-12-26",
+  "topic": "红海与也门",
+  "thread": "胡塞跨境袭击与沙特防空",
+  "action": "跨境袭击",
+  "title": "胡塞导弹碎片在利雅得造成两人死亡",
+  "summary": "沙特民防部门称，一枚射向利雅得的胡塞巡航导弹被拦截后，坠落碎片造成两名女性死亡、24人受伤。路透社称这是十月机场袭击以来利雅得首次出现相关死亡。",
+  "actors": [
+   "也门",
+   "胡塞武装",
+   "沙特阿拉伯"
+  ],
+  "source": "路透社 / 沙特通讯社",
+  "url": "https://www.al-monitor.com/originals/2026/12/two-women-killed-riyadh-shrapnel-intercepted-houthi-missile",
+  "recordType": "重点事件",
+  "weight": 88,
+  "region": "国际",
+  "category": "地缘局势",
+  "related": [
+   "rn261112"
+  ],
+  "linkNotes": {
+   "rn261112": "安理会刚重申航运与能源设施安全，跨境袭击随后造成首都伤亡。"
+  },
+  "arc": "红海航运",
+  "originId": "geo-gaza-231007",
+  "arcIntro": "加沙冲突外溢到也门与红海。胡塞武装袭击商船后，美英打击也门境内目标，欧盟启动护航。",
+  "phase": "八月商船遇袭与安理会回应",
+  "phaseNote": "三起事件分别波及航行中的货船、维修船和原油轮。安理会再次讨论红海商船安全。"
+ },
+ {
+  "id": "strait261227",
+  "date": "2026-12-27",
+  "topic": "伊朗与海湾",
+  "thread": "美伊冲突与霍尔木兹海峡通航",
+  "action": "航运事故",
+  "title": "伊朗称两艘油轮在霍尔木兹海峡附近触雷起火",
+  "summary": "伊朗军方和革命卫队称，两艘进行船对船原油转运的油轮在海峡东侧限制水域触雷起火。船名、伤亡和损失程度尚未披露，细节仍需独立核实；发生在周末休市期间，可能成为下个交易日的风险溢价变量。",
+  "actors": [
+   "伊朗",
+   "阿曼"
+  ],
+  "source": "Anadolu Agency / IRNA / Iran International",
+  "url": "https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-catch-fire-after-striking-sea-mine-near-strait-of-hormuz/4172207",
+  "recordType": "重点事件",
+  "weight": 88,
+  "region": "国际",
+  "category": "地缘局势",
+  "related": [
+   "strait261220"
+  ],
+  "linkNotes": {
+   "strait261220": "上次海事通报已统计十二月多艘船舶受袭，本次为周末新增事件。"
+  },
+  "arc": "伊朗与海峡",
+  "originId": "geo-ir-240401",
+  "arcIntro": "伊朗驻叙利亚使馆建筑群遇袭后，以伊直接交锋。美国介入后，谈判和经济措施逐步聚焦油气运输与海峡通航。",
+  "phase": "经济压力与实际供应",
+  "phaseNote": "对伊经济措施继续。能源月报和海事通报分别反映产量、出口与船舶安全变化。"
+ },
+ {
+  "id": "cuba261228",
+  "date": "2026-12-28",
+  "topic": "美国与拉美",
+  "thread": "美古军事冲突与外交断裂",
+  "action": "军事打击",
+  "title": "美国空袭哈瓦那军事设施，古巴宣布断绝外交关系",
+  "summary": "美联社报道，美国对哈瓦那海军船坞等设施发动空袭，称目标是导弹和无人机项目；古巴否认相关指控并宣布断绝剩余外交关系、要求美国外交人员离境。多国谴责袭击，地区冲突风险显著升级。",
+  "actors": [
+   "美国",
+   "古巴"
+  ],
+  "source": "美联社",
+  "url": "https://apnews.com/article/cuba-us-attack-31f06da8fbbb543007301cf1b18bf8d1",
+  "recordType": "重点事件",
+  "weight": 95,
+  "region": "国际",
+  "category": "地缘局势",
+  "related": [],
+  "linkNotes": {},
+  "arc": "美古冲突",
+  "originId": "cuba261228",
+  "arcIntro": "美国空袭哈瓦那军事设施后，古巴断绝与美国的外交关系，双边危机从长期制裁升级为直接军事冲突。",
+  "phase": "直接军事冲突",
+  "phaseNote": "空袭造成外交断裂和地区谴责，后续关注美国是否扩大打击以及古巴是否采取报复行动。"
  }
 ]

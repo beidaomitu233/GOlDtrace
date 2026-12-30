@@ -313,6 +313,19 @@ def fetch_extended_market(start="2012-01-01", end=None, use_cache=True):
     if raw.empty:
         raise RuntimeError("Yahoo Finance returned no market data")
     close = raw["Close"].copy()
+    failed = [
+        symbol for symbol in EXTENDED_TICKERS.values()
+        if symbol not in close.columns or close[symbol].dropna().empty
+    ]
+    for symbol in failed:
+        try:
+            retry = yf.download(symbol, start=start, end=end, auto_adjust=True, progress=False, threads=False)
+            if retry.empty:
+                continue
+            series = retry["Close"][symbol] if isinstance(retry.columns, pd.MultiIndex) else retry["Close"]
+            close[symbol] = series
+        except Exception:
+            pass
     close.columns = [reverse.get(col, col) for col in close.columns]
     high = raw["High"]["GC=F"].rename("XAU_HIGH")
     low = raw["Low"]["GC=F"].rename("XAU_LOW")
